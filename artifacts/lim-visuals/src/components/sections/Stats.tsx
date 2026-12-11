@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 const stats = [
   { value: "5+", label: "Years Expertise", compact: false },
-  { value: "100+", label: "Projects Delivered", compact: false },
+  { value: "$500k+", label: "Ad Spend", compact: false },
   { value: "International", label: "Client Base", compact: true },
   { value: "1M+", label: "Organic Engagements", compact: false },
 ];
@@ -52,7 +52,7 @@ export function Stats() {
                 transition={{ delay: index * 0.1, duration: 0.6 }}
                 className="text-center flex-1 min-w-0 px-2"
               >
-                <div className={`font-serif font-bold text-white mb-2 leading-tight whitespace-nowrap ${stat.compact ? "text-xl lg:text-2xl" : "text-3xl lg:text-5xl"}`}>
+                <div className={`font-serif font-bold text-white mb-2 leading-tight whitespace-nowrap ${stat.compact ? "text-xl lg:text-2xl" : stat.label === "Ad Spend" ? "text-2xl lg:text-4xl xl:text-5xl" : "text-3xl lg:text-5xl"}`}>
                   {stat.value}
                 </div>
                 <div className="text-xs lg:text-sm text-white/50 uppercase tracking-widest font-medium">

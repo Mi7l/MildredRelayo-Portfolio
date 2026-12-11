@@ -59,21 +59,21 @@ export function About() {
               </p>
             </div>
             
-            <div className="mt-12 flex items-center gap-6">
-              <div className="flex flex-col">
-                <span className="text-4xl font-serif font-bold text-white">5+</span>
-                <span className="text-sm text-white/50 uppercase tracking-wider">Years Experience</span>
-              </div>
-              <div className="w-[1px] h-12 bg-white/10" />
-              <div className="flex flex-col">
-                <span className="text-4xl font-serif font-bold text-white">20+</span>
-                <span className="text-sm text-white/50 uppercase tracking-wider">Global Brands</span>
-              </div>
-              <div className="w-[1px] h-12 bg-white/10" />
-              <div className="flex flex-col">
-                <span className="text-4xl font-serif font-bold text-white">1M+</span>
-                <span className="text-sm text-white/50 uppercase tracking-wider">Organic Engagements</span>
-              </div>
+            <div className="mt-12 grid grid-cols-2 gap-y-6 xl:grid-cols-4">
+              {[
+                { value: "5+", label: "Years Experience" },
+                { value: "20+", label: "Global Brands" },
+                { value: "$500k+", label: "Ad Spend" },
+                { value: "1M+", label: "Organic Engagements" },
+              ].map((stat, index) => (
+                <div
+                  key={stat.label}
+                  className={`flex min-w-0 flex-col ${index % 2 === 1 ? "border-l border-white/10 pl-4" : "pr-3"} ${index > 0 ? "xl:border-l xl:border-white/10 xl:pl-3" : ""}`}
+                >
+                  <span className="text-3xl xl:text-[clamp(1.5rem,2.25vw,2.25rem)] font-serif font-bold text-white whitespace-nowrap">{stat.value}</span>
+                  <span className="text-xs sm:text-sm xl:text-xs text-white/50 uppercase tracking-wider">{stat.label}</span>
+                </div>
+              ))}
             </div>
           </motion.div>
           
