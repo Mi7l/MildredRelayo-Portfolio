@@ -92,6 +92,9 @@ export function About() {
                   key={folder.id}
                   onMouseEnter={() => setHoveredFolderId(folder.id)}
                   onMouseLeave={() => setHoveredFolderId(null)}
+                  tabIndex={folder.id === "automations" ? 0 : undefined}
+                  onFocus={folder.id === "automations" ? () => setHoveredFolderId(folder.id) : undefined}
+                  onBlur={folder.id === "automations" ? () => setHoveredFolderId(null) : undefined}
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
@@ -129,6 +132,21 @@ export function About() {
                           className="w-full h-full object-cover cursor-zoom-in"
                         />
                       </div>
+
+                      {folder.id === "automations" && (
+                        <div className="automation-offer">
+                          <div className="automation-offer-content">
+                            <div className="automation-offer-pill">
+                              <span className="automation-offer-star" aria-hidden="true">✦</span>
+                              <strong>5–10 briefs/day</strong>
+                            </div>
+                            <span className="automation-offer-spark automation-offer-spark-one" aria-hidden="true">✧</span>
+                            <span className="automation-offer-spark automation-offer-spark-two" aria-hidden="true">✦</span>
+                            <span className="automation-offer-spark automation-offer-spark-three" aria-hidden="true">✧</span>
+                            <p className="automation-offer-caption">Any style within <strong>24 hours.</strong></p>
+                          </div>
+                        </div>
+                      )}
                       </motion.div>
                     )}
                   </AnimatePresence>
