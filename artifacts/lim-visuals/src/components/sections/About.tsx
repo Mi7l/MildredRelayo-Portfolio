@@ -136,14 +136,20 @@ export function About() {
                       {folder.id === "automations" && (
                         <div className="automation-offer">
                           <div className="automation-offer-content">
+                            <div className="automation-offer-smoke" aria-hidden="true">
+                              <span /><span /><span />
+                            </div>
                             <div className="automation-offer-pill">
                               <span className="automation-offer-star" aria-hidden="true">✦</span>
                               <strong>5–10 briefs/day</strong>
+                              <span className="automation-offer-speed" aria-hidden="true">
+                                <span /><span /><span />
+                              </span>
                             </div>
                             <span className="automation-offer-spark automation-offer-spark-one" aria-hidden="true">✧</span>
                             <span className="automation-offer-spark automation-offer-spark-two" aria-hidden="true">✦</span>
                             <span className="automation-offer-spark automation-offer-spark-three" aria-hidden="true">✧</span>
-                            <p className="automation-offer-caption">Any style within <strong>24 hours.</strong></p>
+                            <p className="automation-offer-caption">Any style within <strong>24 hours.<span className="automation-offer-hours-spark" aria-hidden="true">✦</span></strong></p>
                           </div>
                         </div>
                       )}
