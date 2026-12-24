@@ -616,3 +616,55 @@
   .about-case-area .automation-offer-smoke > span { animation: none; }
   .about-case-area *, .about-case-area *::after { transition-duration: 0s !important; }
 }
+
+/* Fixed, natural-size previews. Only this About-section column changes. */
+.about-case-area { position: relative; }
+.about-case-area .about-folder-grid { align-items: start; }
+.about-case-area .about-service-stack { width: 100%; }
+.about-case-area .about-service-button { box-sizing: border-box; min-height: 52px; }
+.about-case-area .about-case-folder {
+  color: #ffda83;
+  border-color: #a68b447e;
+  background: linear-gradient(140deg, #2d2416c9, #13110ee8);
+  box-shadow: 0 0 18px #d1a4461c, inset 0 1px 0 #fff1d30d;
+}
+.about-case-area .about-case-folder.is-previewing,
+.about-case-area .about-case-folder:hover { border-color: #daba6e; box-shadow: 0 0 18px #d1a44633; }
+.about-case-folder-arrow { width: 15px; height: 15px; margin-left: auto; }
+.about-preview-rail { position: relative; min-width: 0; min-height: 238px; }
+.about-preview-content { position: absolute; inset-inline: 0; top: 0; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.about-case-area .about-preview-content .about-service-preview {
+  margin: 0; border: 0; padding: 0; background: transparent;
+  border-radius: 9px; min-width: 0; overflow: hidden;
+}
+.about-case-area .about-preview-content .about-service-preview img {
+  display: block; width: 100%; height: auto; object-fit: initial; border-radius: 9px;
+}
+.about-case-area .about-preview-content .automation-offer {
+  position: static; transform: none; margin: 0; width: auto; min-width: 0;
+}
+.about-case-area .about-preview-content .automation-offer-pill {
+  font-size: 16px; font-weight: 800; padding: 8px 12px; gap: 7px; max-width: 100%; white-space: normal;
+}
+.about-case-area .about-preview-content .automation-offer-caption { font-size: 14px; line-height: 1.4; }
+.about-case-area .about-case-revenue { display: inline; margin: 0; }
+.about-case-detail-overlay { position: absolute; top: 0; right: 0; width: 100%; z-index: 25; margin: 0 !important; }
+.about-case-detail-overlay[hidden] { display: none; }
+.about-case-detail-overlay .about-case-detail { position: relative; padding-top: 36px; max-height: min(78vh, 620px); overflow-y: auto; overscroll-behavior: contain; }
+.about-case-close {
+  position: absolute; right: 8px; top: 7px; width: 27px; height: 27px; display: grid; place-items: center;
+  border: 1px solid #a68b447e; border-radius: 7px; background: #292214; color: #ffda83; cursor: pointer;
+}
+.about-case-close svg { width: 16px; height: 16px; }
+.about-case-close:focus-visible { outline: 2px solid #f7d57f; outline-offset: 2px; }
+@media (max-width: 570px) {
+  .about-case-area .about-service-button { min-height: 48px; }
+  .about-case-area .about-preview-content .automation-offer-pill { font-size: 13px; padding: 7px 8px; gap: 4px; }
+  .about-case-area .about-preview-content .automation-offer-caption { font-size: 12px; }
+}
+@media (max-width: 460px) {
+  .about-case-area .about-folder-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .about-case-area .about-case-thumb-name { font-size: 10px; }
+  .about-case-detail-overlay { position: relative; top: auto; right: auto; margin-top: 16px !important; }
+  .about-case-detail-overlay .about-case-detail { max-height: none; overflow-y: visible; }
+}
