@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, ChevronDown, ChevronRight, Folder, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, Folder, X, Youtube } from "lucide-react";
 
 interface FolderItem {
   id: string;
@@ -262,7 +262,17 @@ export function About() {
                                 <div className="about-case-thumb-image">
                                   <img src={study.image} alt={`${study.title} production dashboard`} />
                                 </div>
-                                <span className="about-case-thumb-name">{study.title}<ChevronRight aria-hidden="true" /></span>
+                                <span className="about-case-thumb-name">
+                                  {study.id === "detective" ? (
+                                    <Youtube className="about-case-platform-icon" aria-hidden="true" />
+                                  ) : (
+                                    <svg className="about-case-platform-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                      <path d="M14 3h3c.35 2.8 2.05 4.4 4.5 4.8v3.1A9.2 9.2 0 0 1 17 9.1v7.1a6 6 0 1 1-6-6v3.1a2.9 2.9 0 1 0 3 2.9V3Z" />
+                                    </svg>
+                                  )}
+                                  <span className="about-case-thumb-title">{study.title}</span>
+                                  <ChevronRight className="about-case-thumb-arrow" aria-hidden="true" />
+                                </span>
                               </button>
                             ))}
                           </div>
