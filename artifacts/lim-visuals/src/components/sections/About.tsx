@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Folder } from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronRight, Folder } from "lucide-react";
 
 interface FolderItem {
   id: string;
@@ -26,13 +26,88 @@ const folders: FolderItem[] = [
   },
 ];
 
+const caseStudies = [
+  {
+    id: "detective",
+    title: "Detective One Eye",
+    username: "@detectiveoneeye",
+    url: "https://www.youtube.com/@detectiveoneeye",
+    image: "/portfolio-images/case-detective-one-eye.webp",
+    metric: "5× Faster",
+    metricLabel: "content production",
+  },
+  {
+    id: "stickman",
+    title: "Stickman Smells",
+    username: "@stickmansmells",
+    url: "https://www.tiktok.com/@stickmansmells",
+    image: "/portfolio-images/case-stickman-smells.webp",
+    metric: "1M+",
+    metricLabel: "organic views in one week",
+  },
+] as const;
+
+type CaseId = (typeof caseStudies)[number]["id"];
+
+function AutomationOffer() {
+  return (
+    <div className="automation-offer">
+      <div className="automation-offer-content">
+        <div className="automation-offer-smoke" aria-hidden="true"><span /><span /><span /></div>
+        <div className="automation-offer-pill">
+          <span className="automation-offer-star" aria-hidden="true">✦</span>
+          <strong>5–10 briefs/day</strong>
+          <span className="automation-offer-speed" aria-hidden="true"><span /><span /><span /></span>
+        </div>
+        <span className="automation-offer-spark automation-offer-spark-one" aria-hidden="true">✧</span>
+        <span className="automation-offer-spark automation-offer-spark-two" aria-hidden="true">✦</span>
+        <span className="automation-offer-spark automation-offer-spark-three" aria-hidden="true">✧</span>
+        <p className="automation-offer-caption">Any style within <strong>24 hours.<span className="automation-offer-hours-spark" aria-hidden="true">✦</span></strong></p>
+      </div>
+    </div>
+  );
+}
+
+function FolderPreview({ folder }: { folder: FolderItem }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: -6 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -6 }}
+      transition={{ duration: 0.18 }}
+      className="about-service-preview"
+    >
+      <div className="about-service-image">
+        <motion.img src={folder.images[0]} alt={`${folder.title} preview`} whileHover={{ scale: 1.18 }} transition={{ duration: 0.35 }} />
+      </div>
+    </motion.div>
+  );
+}
+
 export function About() {
   const [hoveredFolderId, setHoveredFolderId] = useState<string | null>(null);
-  const [selectedImageIndex, setSelectedImageIndex] = useState<{ [key: string]: number }>({
-    uiux: 0,
-    "ai-workflow": 0,
-    automations: 0,
-  });
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const showPreview = (id: string) => {
+    if (hoverTimer.current !== null) clearTimeout(hoverTimer.current);
+    setHoveredFolderId(id);
+  };
+  const hidePreview = (id: string) => {
+    if (hoverTimer.current !== null) clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => {
+      setHoveredFolderId((previous) => previous === id ? null : previous);
+    }, id === "automations" ? 320 : 90);
+  };
+  useEffect(() => () => {
+    if (hoverTimer.current !== null) clearTimeout(hoverTimer.current);
+  }, []);
+  const [selectedCase, setSelectedCase] = useState<CaseId>("detective");
+  const [caseOpen, setCaseOpen] = useState(false);
+  const currentCase = caseStudies.find((study) => study.id === selectedCase) ?? caseStudies[0];
+
+  const selectCase = (id: CaseId) => {
+    setSelectedCase(id);
+    setCaseOpen(true);
+  };
 
   return (
     <section id="about" className="py-32 px-6 relative z-10">
@@ -77,90 +152,143 @@ export function About() {
             </div>
           </motion.div>
           
-          {/* Small Folder Cards Grid */}
+          {/* Services and case studies */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-            className="space-y-6"
+            className="space-y-6 min-w-0 about-case-area"
           >
-            {/* Folder Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {folders.map((folder, index) => (
-                <motion.div
-                  key={folder.id}
-                  onMouseEnter={() => setHoveredFolderId(folder.id)}
-                  onMouseLeave={() => setHoveredFolderId(null)}
-                  tabIndex={folder.id === "automations" ? 0 : undefined}
-                  onFocus={folder.id === "automations" ? () => setHoveredFolderId(folder.id) : undefined}
-                  onBlur={folder.id === "automations" ? () => setHoveredFolderId(null) : undefined}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.15, duration: 0.6 }}
-                  className="relative group"
-                >
-                  {/* Folder Card */}
-                  <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-4 transition-all duration-300 hover:bg-white/10 hover:border-white/20">
-                    <div className="flex items-center gap-3">
-                      <Folder className="w-5 h-5 text-primary" />
-                      <span className="text-sm font-medium text-white">{folder.title}</span>
-                    </div>
-                  </div>
-
-                  {/* Hover Preview */}
-                  <AnimatePresence>
-                    {hoveredFolderId === folder.id && (
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.95, y: -10 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.95, y: -10 }}
-                        transition={{ duration: 0.2 }}
-                        className="absolute top-full left-0 right-0 mt-2 z-50 bg-black/95 backdrop-blur-xl border border-white/20 rounded-2xl p-4 shadow-2xl"
-                      >
-                      {/* Main Image with Zoom */}
-                      <div className="relative overflow-hidden rounded-lg aspect-[4/3] bg-black/50 group/image">
-                        <motion.img
-                          key={selectedImageIndex[folder.id]}
-                          src={folder.images[selectedImageIndex[folder.id]]}
-                          alt={`${folder.title} preview`}
-                          initial={{ opacity: 0, scale: 1 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          whileHover={{ scale: 1.4 }}
-                          transition={{ duration: 0.4, ease: "easeOut" }}
-                          className="w-full h-full object-cover cursor-zoom-in"
-                        />
-                      </div>
-
-                      {folder.id === "automations" && (
-                        <div className="automation-offer">
-                          <div className="automation-offer-content">
-                            <div className="automation-offer-smoke" aria-hidden="true">
-                              <span /><span /><span />
-                            </div>
-                            <div className="automation-offer-pill">
-                              <span className="automation-offer-star" aria-hidden="true">✦</span>
-                              <strong>5–10 briefs/day</strong>
-                              <span className="automation-offer-speed" aria-hidden="true">
-                                <span /><span /><span />
-                              </span>
-                            </div>
-                            <span className="automation-offer-spark automation-offer-spark-one" aria-hidden="true">✧</span>
-                            <span className="automation-offer-spark automation-offer-spark-two" aria-hidden="true">✦</span>
-                            <span className="automation-offer-spark automation-offer-spark-three" aria-hidden="true">✧</span>
-                            <p className="automation-offer-caption">Any style within <strong>24 hours.<span className="automation-offer-hours-spark" aria-hidden="true">✦</span></strong></p>
-                          </div>
-                        </div>
+            <div className="about-folder-grid">
+              <div className="about-service-stack">
+                {folders.map((folder) => (
+                  <div
+                    key={folder.id}
+                    className="about-service-item"
+                    onMouseEnter={() => showPreview(folder.id)}
+                    onMouseLeave={() => hidePreview(folder.id)}
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) {
+                        setHoveredFolderId((previous) => previous === folder.id ? null : previous);
+                      }
+                    }}
+                  >
+                    <button
+                      type="button"
+                      className={`about-service-button ${hoveredFolderId === folder.id ? "is-previewing" : ""}`}
+                      aria-expanded={hoveredFolderId === folder.id}
+                      onFocus={() => showPreview(folder.id)}
+                      onClick={() => showPreview(folder.id)}
+                    >
+                      <Folder className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
+                      <span>{folder.title}</span>
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {hoveredFolderId === folder.id && folder.id !== "automations" && (
+                        <FolderPreview folder={folder} />
                       )}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              ))}
+                    </AnimatePresence>
+                  </div>
+                ))}
+              </div>
+
+              <div className="about-case-dock">
+                <button
+                  type="button"
+                  className="about-case-heading"
+                  aria-expanded={caseOpen}
+                  aria-controls="about-case-details"
+                  onClick={() => setCaseOpen((open) => !open)}
+                >
+                  <Folder className="w-5 h-5 shrink-0" aria-hidden="true" />
+                  <span>Case Study</span>
+                  <ChevronDown className="about-case-chevron shrink-0" aria-hidden="true" />
+                </button>
+                <div className="about-case-thumbs" aria-label="Select a case study">
+                  {caseStudies.map((study) => (
+                    <button
+                      key={study.id}
+                      type="button"
+                      className="about-case-thumb"
+                      aria-pressed={caseOpen && selectedCase === study.id}
+                      aria-controls="about-case-details"
+                      onClick={() => selectCase(study.id)}
+                    >
+                      <div className="about-case-thumb-image">
+                        <img src={study.image} alt={`${study.title} production dashboard`} loading="lazy" />
+                      </div>
+                      <span className="about-case-thumb-name">{study.title}<ChevronRight aria-hidden="true" /></span>
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
 
-            {/* Floating glass badge - Current Focus */}
+            {/* Hover imagery and the original one-shot turbo offer stay out of the case-study tile. */}
+            <AnimatePresence initial={false}>
+              {hoveredFolderId === "automations" && (
+                <motion.div
+                  key="automations-preview"
+                  className="about-automation-row"
+                  onMouseEnter={() => showPreview("automations")}
+                  onMouseLeave={() => hidePreview("automations")}
+                  initial={{ opacity: 0, y: -5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -5 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  <FolderPreview folder={folders[2]} />
+                  <AutomationOffer />
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            <div id="about-case-details" hidden={!caseOpen}>
+              <AnimatePresence mode="wait" initial={false}>
+                {caseOpen && (
+                  <motion.article
+                    key={currentCase.id}
+                    className="about-case-detail"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: 5 }}
+                    transition={{ duration: 0.24 }}
+                  >
+                    <div className="about-case-screen">
+                      <div className="about-case-screen-label"><span />Production dashboard<time dateTime="2026-12-24">24 Dec 2026</time></div>
+                      <img src={currentCase.image} alt={`${currentCase.title} automation dashboard`} loading="lazy" />
+                    </div>
+                    <div className="about-case-results">
+                      <div className="about-case-profile">
+                        <div className={`about-case-avatar about-case-avatar-${currentCase.id}`} style={{ backgroundImage: `url(${currentCase.image})` }} aria-hidden="true" />
+                        <motion.div className="about-case-profile-text" initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.35 }}>
+                          <h4>{currentCase.title}</h4>
+                          <a href={currentCase.url} target="_blank" rel="noopener noreferrer">{currentCase.username}<ArrowUpRight aria-hidden="true" /></a>
+                        </motion.div>
+                      </div>
+                      <div className="about-case-metric">
+                        <strong>{currentCase.metric}</strong>
+                        <span>{currentCase.metricLabel}</span>
+                      </div>
+                      {currentCase.id === "detective" ? (
+                        <p className="about-case-description">
+                          <strong>$0</strong> in per-video production fees through a fully code-driven animation workflow.
+                          <br /><strong>Pay for only 1 tool = 10+ briefs/day.</strong> Built for consistent quality and cost efficiency.
+                        </p>
+                      ) : (
+                        <p className="about-case-description">
+                          Faceless Filipino perfume storytelling, built to scale affiliate marketing and content monetization.
+                          <span className="about-case-revenue">I managed to earn <strong>almost $50</strong> in my first week of posting on this channel, with <strong>$0</strong> in per-video fees using free production features and paying for only <strong>1 tool</strong>.</span>
+                        </p>
+                      )}
+                    </div>
+                  </motion.article>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Existing Current Focus card */}
             <div className="bg-black/60 backdrop-blur-xl border border-white/10 p-6 rounded-2xl shadow-2xl">
               <p className="text-sm font-medium text-white mb-1">Current Focus</p>
               <p className="text-primary font-serif italic text-lg">AI Creative Strategy</p>
