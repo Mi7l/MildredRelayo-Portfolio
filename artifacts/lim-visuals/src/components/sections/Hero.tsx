@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Play, FileText } from "lucide-react";
 import StarTestimonials from "@/components/StarTestimonials";
-import milPhoto from "@assets/Mil7_1776314559297.jpg";
+import milPhoto from "@assets/mil-hero-winter.webp";
 
 const RESUME_URL = "https://drive.google.com/file/d/1Kb_wIAVjSk5ih1T4nZ4fKPsPAvj7fxet/view?usp=sharing";
 

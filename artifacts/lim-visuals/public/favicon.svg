@@ -1,3 +1,11 @@
-<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="ember" cx="50%" cy="105%" r="100%">
+      <stop offset="0" stop-color="#d4465c"/>
+      <stop offset=".50" stop-color="#881b36"/>
+      <stop offset="1" stop-color="#390a1b"/>
+    </radialGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#ember)" stroke="#a23c53" stroke-width="1.2"/>
+  <path fill="#fff1e9" d="M10 15H23L33 39L43 15H55V17H52V47H55V49H41V47H45V21L32 50H30L17 21V43Q17 47 23 47V49H10V47Q15 47 15 43V21Q15 17 10 17Z"/>
 </svg>

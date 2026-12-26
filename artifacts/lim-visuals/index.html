@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
     <title>LIM.VISUALS</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-m.png" />
+    <link id="lim-favicon" rel="icon" type="image/svg+xml" href="/favicon.svg?v=laser-glow5" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,5 +13,109 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Animated favicon: static fallback first; decorative work starts after load.
+      window.addEventListener("load", function () {
+        var icon = document.getElementById("lim-favicon");
+        if (!icon || !window.matchMedia) return;
+        var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+        var coarse = matchMedia("(pointer: coarse)");
+        if (reduced.matches || coarse.matches) return;
+        var original = icon.getAttribute("href");
+        var letter = "M10 15H23L33 39L43 15H55V17H52V47H55V49H41V47H45V21L32 50H30L17 21V43Q17 47 23 47V49H10V47Q15 47 15 43V21Q15 17 10 17Z";
+        var bg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>' +
+          '<radialGradient id="ember" cx="50%" cy="105%" r="100%"><stop stop-color="#d4465c"/><stop offset=".5" stop-color="#881b36"/><stop offset="1" stop-color="#390a1b"/></radialGradient>' +
+          '<linearGradient id="laser"><stop stop-color="#ff4e4f" stop-opacity="0"/><stop offset=".72" stop-color="#ff724f"/><stop offset="1" stop-color="#fff5d3"/></linearGradient></defs>' +
+          '<rect x="1" y="1" width="62" height="62" rx="15" fill="url(#ember)" stroke="#a23c53" stroke-width="1.2"/>';
+        var mark = '<path fill="#fff1e9" d="' + letter + '"/>';
+        var timer = 0, formed = false, stopped = false, started = false, slowDevice = false;
+        var formationFrames = [], raceFrames = [];
+        function allowed() { return !document.hidden && !reduced.matches && !coarse.matches && !stopped && !slowDevice; }
+        function restore() { clearTimeout(timer); timer = 0; icon.setAttribute("href", original); }
+        function url(body) { return "data:image/svg+xml," + encodeURIComponent(bg + body + "</svg>"); }
+        function buildFrames() {
+          if (formationFrames.length) return;
+          // Laser Forge: light traces the monogram, with a stationary final M.
+          for (var n = 0; n < 21; n++) {
+            var t = n / 20, reveal = Math.min(1, Math.max(0, (t - .10) / .83));
+            var x = 8 + 49 * reveal;
+            var body = '<defs><clipPath id="form"><rect x="0" y="0" width="' + x.toFixed(1) + '" height="64"/></clipPath></defs>';
+            body += '<path fill="#fff1e9" d="' + letter + '" clip-path="url(#form)"/>';
+            if (t < .96) {
+              var opacity = Math.min(1, t * 8, (1-t) * 8);
+              body += '<path d="M' + Math.max(0,x-20).toFixed(1) + ' 49 L' + x.toFixed(1) + ' 15 L' + (x+9).toFixed(1) + ' 27" stroke="#f54b48" stroke-width="3.6" stroke-linecap="round" fill="none" opacity="' + (opacity*.52).toFixed(2) + '"/>' +
+                '<path d="M' + Math.max(1,x-11).toFixed(1) + ' 46 L' + x.toFixed(1) + ' 19" stroke="#ffd095" stroke-width="1.35" stroke-linecap="round" opacity="' + opacity.toFixed(2) + '"/>' +
+                '<circle cx="' + x.toFixed(1) + '" cy="19" r="1.2" fill="#fff3c8" opacity="' + opacity.toFixed(2) + '"/>';
+            }
+            formationFrames.push(url(body));
+          }
+          // Race around a rounded rectangle; the M is never moved or dimmed.
+          for (var i = 0; i < 24; i++) {
+            var offset = -(100 * i / 24);
+            raceFrames.push(url(mark +
+              '<rect x="3.5" y="3.5" width="57" height="57" rx="13" fill="none" stroke="#ff394d" stroke-width="8" opacity=".18" pathLength="100" stroke-dasharray="23 77" stroke-dashoffset="' + offset.toFixed(2) + '"/>' +
+              '<rect x="3" y="3" width="58" height="58" rx="13.5" fill="none" stroke="#ff5b51" stroke-width="5.5" opacity=".36" pathLength="100" stroke-dasharray="19 81" stroke-dashoffset="' + offset.toFixed(2) + '"/>' +
+              '<rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#ff513f" stroke-width="3.6" opacity=".64" pathLength="100" stroke-dasharray="19 81" stroke-dashoffset="' + offset.toFixed(2) + '"/>' +
+              '<rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#ffcc8d" stroke-width="1.5" stroke-linecap="round" pathLength="100" stroke-dasharray="7 93" stroke-dashoffset="' + (offset-10).toFixed(2) + '"/>'));
+          }
+        }
+        function play(frames, delay, done) {
+          var i = 0, began = performance.now();
+          function step() {
+            if (!allowed()) { restore(); return; }
+            i = Math.floor((performance.now() - began) / delay);
+            if (i >= frames.length) { restore(); done(); return; }
+            icon.setAttribute("href", frames[i]);
+            timer = setTimeout(step, Math.max(1, (i + 1) * delay - (performance.now() - began)));
+          }
+          step();
+        }
+        function race() {
+          if (!allowed()) return;
+          var began = performance.now(), last = -1, previousTick = began, slowHits = 0;
+          function lap() {
+            if (!allowed()) { restore(); return; }
+            var now = performance.now(), elapsed = now - began;
+            // If timers repeatedly stall, abandon the decorative animation for this visit.
+            if (now - previousTick > 125) slowHits++;
+            else slowHits = Math.max(0, slowHits - 1);
+            previousTick = now;
+            if (slowHits >= 3) { slowDevice = true; restore(); return; }
+            var step = Math.floor(elapsed / 40);
+            if (step !== last) {
+              last = step;
+              icon.setAttribute("href", raceFrames[step % raceFrames.length]);
+            }
+            // Seamless loop: do not restore the static icon between laps.
+            timer = setTimeout(lap, Math.max(1, (step + 1) * 40 - (performance.now() - began)));
+          }
+          lap();
+        }
+        function start() {
+          if (!allowed()) return;
+          buildFrames();
+          if (!formed) {
+            formed = true;
+            play(formationFrames, 40, race);
+          } else race();
+        }
+        function idleStart() {
+          if (started) return;
+          started = true;
+          if (!allowed()) return;
+          if ("requestIdleCallback" in window) requestIdleCallback(function () { if (allowed() && !timer) timer = setTimeout(start, 800); });
+          else timer = setTimeout(start, 1000);
+        }
+        function visibility() {
+          restore();
+          if (started && allowed()) timer = setTimeout(start, 1000);
+        }
+        document.addEventListener("visibilitychange", visibility);
+        if (reduced.addEventListener) reduced.addEventListener("change", visibility);
+        window.addEventListener("pagehide", function () { stopped = true; restore(); });
+        window.addEventListener("pageshow", function (event) { if (event.persisted) { stopped = false; visibility(); } });
+        idleStart();
+      }, { once: true });
+    </script>
   </body>
 </html>
