@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 const stats = [
   { value: "5+", label: "Years Expertise", compact: false },
-  { value: "$500k+", label: "Ad Spend", compact: false },
+  { value: "$1M+", label: "Ad Spend", compact: false },
   { value: "International", label: "Client Base", compact: true },
   { value: "1M+", label: "Organic Engagements", compact: false },
 ];

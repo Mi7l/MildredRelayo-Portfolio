@@ -151,7 +151,7 @@ export function About() {
               {[
                 { value: "5+", label: "Years Experience" },
                 { value: "20+", label: "Global Brands" },
-                { value: "$500k+", label: "Ad Spend" },
+                { value: "$1M+", label: "Ad Spend" },
                 { value: "1M+", label: "Organic Engagements" },
               ].map((stat, index) => (
                 <div
