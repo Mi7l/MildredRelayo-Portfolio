@@ -1,0 +1,105 @@
+/* Preserve the existing headline's type, line wrapping, width and margins. */
+.confidential-proof-trigger {
+  display: block;
+  width: 100%;
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.confidential-proof-trigger:focus-visible {
+  outline: 1px solid #e5c47c;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.confidential-proof-last-word { position: relative; }
+/* Absolute icon and halo: neither consumes space in the headline. */
+.confidential-proof-radar {
+  position: absolute;
+  left: calc(100% + 4px);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid #c7a65c;
+  border-radius: 50%;
+  background: #ac7e2010;
+  color: #f2ce80;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+.confidential-proof-radar::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid #e5c47c;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: confidential-proof-radar-pulse 2.5s ease-out infinite;
+}
+@keyframes confidential-proof-radar-pulse {
+  0% { transform: scale(1); opacity: .9; }
+  80%, 100% { transform: scale(1.8); opacity: 0; }
+}
+/* Radix portals the card outside the page flow and handles viewport collisions. */
+.confidential-proof-panel {
+  box-sizing: border-box;
+  z-index: 80;
+  width: min(470px, calc(100vw - 32px));
+  max-height: var(--radix-popover-content-available-height, calc(100vh - 32px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 17px;
+  border: 1px solid #877040;
+  border-radius: 13px;
+  background: #1c1812;
+  color: #c9c0ae;
+  box-shadow: 0 10px 40px #000c, 0 0 20px #d6ad4a12;
+  font-size: 13px;
+  line-height: 1.65;
+  transform-origin: var(--radix-popover-content-transform-origin);
+  animation: confidential-proof-reveal 180ms ease-out;
+}
+@keyframes confidential-proof-reveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.confidential-proof-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e5c47c;
+  font-weight: 600;
+}
+.confidential-proof-heading svg, .confidential-proof-email svg { flex-shrink: 0; }
+.confidential-proof-panel p { margin: 9px 0 13px; }
+.confidential-proof-email {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 11px;
+  border-top: 1px solid #e5c47c30;
+  color: #f7d58c;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 180ms, text-shadow 180ms;
+}
+.confidential-proof-email:hover, .confidential-proof-email:focus-visible {
+  color: #fff1bd;
+  text-shadow: 0 0 9px #dfb75966;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .confidential-proof-radar::after, .confidential-proof-panel { animation: none; }
+  .confidential-proof-email { transition: none; }
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, ChevronDown, ChevronRight, Folder, X, Youtube } from "lucide-react";
+import { ConfidentialProof } from "./ConfidentialProof";
 
 interface FolderItem {
   id: string;
@@ -140,7 +141,7 @@ export function About() {
             
             <div className="mb-5">
               <p className="text-lg sm:text-xl font-semibold text-[#e5c47c]">
-                $1M+ Ad Spend + Top 1 Q4 Editor
+                <ConfidentialProof />
               </p>
             </div>
             <div className="space-y-6 text-lg text-white/70 font-light">
