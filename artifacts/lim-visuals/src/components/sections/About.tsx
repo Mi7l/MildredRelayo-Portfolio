@@ -142,23 +142,22 @@ export function About() {
               <p className="text-lg sm:text-xl font-semibold text-[#e5c47c]">
                 $1M+ Ad Spend + Top 1 Q4 Editor
               </p>
-              <p className="mt-1 text-sm sm:text-base text-[#d0c4a7]">for 8–9 Figs Ecommerce</p>
             </div>
             <div className="space-y-6 text-lg text-white/70 font-light">
               <p>
-                With 5+ years of creative experience, I work as a Creative Director, DTC Video Editor, and AI Automation Specialist, supporting over $1M in ad spend.
+                With over 5 years of experience in video editing, I've expanded my skills into creative direction, performance creatives, and AI automation, supporting 8–9 figure ecommerce brands with over $1M in ad spend.
               </p>
               <p>
                 My background is in UI/UX, design, video editing, motion graphics, and animation, mainly using Adobe After Effects.
               </p>
               <p>
-                I specialize in both manual and AI-driven editing, building automations and SOPs to help ecommerce brands, SaaS companies, startups, studios, businesses, and individual creators scale efficiently without compromising quality.
+                I specialize in manual and AI-driven editing, automations, and SOPs to help ecommerce brands, SaaS, startups, studios, businesses, and individual creators scale efficiently without compromising quality.
               </p>
             </div>
             
             <div className="mt-12 grid grid-cols-2 gap-y-6 xl:grid-cols-4">
               {[
-                { value: "5+", label: "Years Experience" },
+                { value: "5+", label: "Years Video Editing" },
                 { value: "20+", label: "Global Brands" },
                 { value: "$1M+", label: "Ad Spend" },
                 { value: "1M+", label: "Organic Engagements" },

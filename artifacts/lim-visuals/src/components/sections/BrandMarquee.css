@@ -1,0 +1,112 @@
+/* Isolated from the existing hero, Identity and case-study animation styles. */
+.brand-marquee {
+  padding: 20px 28px 36px;
+}
+.brand-marquee h2 {
+  font-weight: 400;
+  font-size: 11px;
+  text-align: center;
+  color: #a5a0a1;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  margin: 0 0 30px;
+}
+.brand-marquee__window {
+  max-width: 740px;
+  margin-inline: auto;
+  display: grid;
+  gap: 4px;
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+.brand-marquee__row {
+  overflow: hidden;
+  min-width: 0;
+}
+.brand-marquee__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: brand-marquee-scroll-left 30s linear infinite;
+  transform: translate3d(0, 0, 0);
+}
+.brand-marquee__group {
+  width: max(540px, min(740px, calc(100vw - 56px)));
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.brand-marquee__logo {
+  display: flex;
+  justify-self: center;
+  width: calc(var(--logo-width, 174px) * .69);
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.brand-marquee__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 48px;
+  object-fit: contain;
+  opacity: .9;
+  flex-shrink: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.brand-marquee__logo--daytraders { --logo-width: 186px; }
+.brand-marquee__logo--luxury { --logo-width: 169px; }
+.brand-marquee__logo--metal { --logo-width: 174px; }
+.brand-marquee__logo--hydra { --logo-width: 134px; }
+.brand-marquee__logo--hydra img { width: 108px; max-width: none; max-height: none; }
+.brand-marquee__logo--prefix { --logo-width: 140px; width: 148px; }
+.brand-marquee__logo--prefix img { width: 210px; max-width: none; max-height: none; opacity: 1; }
+.brand-marquee__logo--cosmody { --logo-width: 155px; }
+.brand-marquee__logo--cosmody img { width: 123px; max-width: none; max-height: none; }
+.brand-marquee__logo--served { --logo-width: 130px; }
+@keyframes brand-marquee-scroll-left {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+/* Hover never pauses. Keyboard focus does, to allow accessible inspection. */
+.brand-marquee__window:focus-visible .brand-marquee__track { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-marquee__row--1 .brand-marquee__group {
+    width: max(720px, min(986.6667px, calc(133.33333vw - 74.66667px)));
+  }
+  .brand-marquee__row--1 .brand-marquee__track { animation-duration: 40s; }
+  .brand-marquee__row--2 .brand-marquee__track { animation-delay: -5s; }
+}
+@media (max-width: 600px) {
+  .brand-marquee { padding: 12px 18px 20px; }
+  .brand-marquee h2 { font-size: 9px; letter-spacing: .15em; margin-bottom: 15px; }
+  .brand-marquee__window { gap: 3px; }
+  .brand-marquee__group { width: 520px; }
+  .brand-marquee__logo { height: 45px; width: calc(var(--logo-width, 174px) * .60); }
+  .brand-marquee__logo img { max-height: 39px; }
+  .brand-marquee__logo--prefix { width: 124px; }
+  .brand-marquee__logo--prefix img { width: 176px; max-height: none; }
+  .brand-marquee__logo--hydra img { width: 94px; max-height: none; }
+  .brand-marquee__logo--cosmody img { width: 108px; max-height: none; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .brand-marquee__row--1 .brand-marquee__group { width: 693.3333px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-marquee__window { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .brand-marquee__row { overflow: visible; }
+  .brand-marquee__track { animation: none; width: 100%; transform: none; }
+  .brand-marquee__group { display: flex; width: 100%; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .brand-marquee__group[aria-hidden="true"] { display: none; }
+}

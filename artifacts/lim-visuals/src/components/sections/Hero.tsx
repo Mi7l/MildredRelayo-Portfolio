@@ -50,7 +50,7 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
               aria-label="Creative specialties"
-              className="flex flex-wrap gap-2 max-w-full list-none p-0 mb-10"
+              className="flex flex-wrap gap-[5px] max-w-full list-none p-0 mb-10"
             >
               {[
                 "Creative Direction",
@@ -58,14 +58,14 @@ export function Hero() {
                 "Design/Video Editing",
                 "Motion Design",
                 "DTC Video Editor",
-                "AI Automation",
+                "Automation",
                 "Photography",
-                "Videography",
+                "Film",
                 "3D & VFX",
               ].map((skill) => (
                 <li
                   key={skill}
-                  className="rounded-full border border-white/5 bg-white/5 px-3 py-1.5 text-xs sm:text-sm text-white/70 leading-snug transition-colors duration-200 hover:border-primary/40 hover:bg-primary/10 hover:text-white"
+                  className="rounded-full border border-white/5 bg-white/5 px-[9px] py-1 text-[10px] sm:text-[11px] text-white/70 leading-snug transition-colors duration-200 hover:border-primary/40 hover:bg-primary/10 hover:text-white"
                 >
                   {skill}
                 </li>
