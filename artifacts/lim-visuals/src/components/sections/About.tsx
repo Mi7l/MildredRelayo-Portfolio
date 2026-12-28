@@ -138,12 +138,21 @@ export function About() {
               Solving a gap between <span className="text-white/40">vision</span> to <span className="text-white/40">execution.</span>
             </h3>
             
+            <div className="mb-5">
+              <p className="text-lg sm:text-xl font-semibold text-[#e5c47c]">
+                $1M+ Ad Spend + Top 1 Q4 Editor
+              </p>
+              <p className="mt-1 text-sm sm:text-base text-[#d0c4a7]">for 8–9 Figs Ecommerce</p>
+            </div>
             <div className="space-y-6 text-lg text-white/70 font-light">
               <p>
-                With over 5 years of experience in creative niche, building a system is valuable in scaling.
+                With 5+ years of creative experience, I work as a Creative Director, DTC Video Editor, and AI Automation Specialist, supporting over $1M in ad spend.
               </p>
               <p>
-                My work isn't just about making visuals look good. It's about making your vision have a strategic impact for growth.
+                My background is in UI/UX, design, video editing, motion graphics, and animation, mainly using Adobe After Effects.
+              </p>
+              <p>
+                I specialize in both manual and AI-driven editing, building automations and SOPs to help ecommerce brands, SaaS companies, startups, studios, businesses, and individual creators scale efficiently without compromising quality.
               </p>
             </div>
             

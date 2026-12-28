@@ -40,10 +40,37 @@ export function Hero() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="text-lg sm:text-xl md:text-2xl text-white/60 max-w-lg font-light mb-12"
+              className="text-lg sm:text-xl md:text-2xl text-white/60 max-w-lg font-light mb-5"
             >
               Visuals capture attention.<br />Direction creates purpose.
             </motion.p>
+
+            <motion.ul
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              aria-label="Creative specialties"
+              className="flex flex-wrap gap-2 max-w-full list-none p-0 mb-10"
+            >
+              {[
+                "Creative Direction",
+                "UI/UX",
+                "Design/Video Editing",
+                "Motion Design",
+                "DTC Video Editor",
+                "AI Automation",
+                "Photography",
+                "Videography",
+                "3D & VFX",
+              ].map((skill) => (
+                <li
+                  key={skill}
+                  className="rounded-full border border-white/5 bg-white/5 px-3 py-1.5 text-xs sm:text-sm text-white/70 leading-snug transition-colors duration-200 hover:border-primary/40 hover:bg-primary/10 hover:text-white"
+                >
+                  {skill}
+                </li>
+              ))}
+            </motion.ul>
 
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -83,7 +110,7 @@ export function Hero() {
               <div className="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
                 <img
                   src={milPhoto}
-                  alt="Mildred Relayo"
+                  alt="Mildred Relayo, Creative Director and AI Automation Specialist"
                   className="w-full h-auto object-cover"
                   data-testid="img-hero-portrait"
                 />
